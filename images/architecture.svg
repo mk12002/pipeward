@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Pipeward architecture: four parsers, one normalized model, eight rule families, a risk model, attack paths and reports</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8ba3bd"/></marker></defs>
+<rect width="920" height="500" rx="12" fill="#12151a"/>
+<text x="30" y="42" text-anchor="start" fill="#e6e9ed" font-size="20" font-weight="700">Pipeward architecture</text>
+<text x="30" y="64" text-anchor="start" fill="#9aa4b2" font-size="12">four parsers, one normalized model, rules written once</text>
+<rect x="30" y="95" width="190" height="52" rx="8" fill="#1b2027" stroke="#2b323c"/>
+<text x="125" y="117" text-anchor="middle" fill="#e6e9ed" font-size="13" font-weight="600">GitHub Actions</text>
+<text x="125" y="135" text-anchor="middle" fill="#9aa4b2" font-size="11">also Forgejo and Gitea</text>
+<path d="M 220 121 C 255 121, 255 190, 283 190" stroke="#8ba3bd" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="30" y="160" width="190" height="52" rx="8" fill="#1b2027" stroke="#2b323c"/>
+<text x="125" y="182" text-anchor="middle" fill="#e6e9ed" font-size="13" font-weight="600">GitLab CI</text>
+<text x="125" y="200" text-anchor="middle" fill="#9aa4b2" font-size="11">.gitlab-ci.yml + local includes</text>
+<path d="M 220 186 C 255 186, 255 202, 283 202" stroke="#8ba3bd" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="30" y="225" width="190" height="52" rx="8" fill="#1b2027" stroke="#2b323c"/>
+<text x="125" y="247" text-anchor="middle" fill="#e6e9ed" font-size="13" font-weight="600">Jenkins</text>
+<text x="125" y="265" text-anchor="middle" fill="#9aa4b2" font-size="11">Jenkinsfile (best-effort)</text>
+<path d="M 220 251 C 255 251, 255 214, 283 214" stroke="#8ba3bd" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="30" y="290" width="190" height="52" rx="8" fill="#1b2027" stroke="#2b323c"/>
+<text x="125" y="312" text-anchor="middle" fill="#e6e9ed" font-size="13" font-weight="600">Azure Pipelines</text>
+<text x="125" y="330" text-anchor="middle" fill="#9aa4b2" font-size="11">azure-pipelines.yml + templates</text>
+<path d="M 220 316 C 255 316, 255 226, 283 226" stroke="#8ba3bd" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="285" y="135" width="205" height="150" rx="8" fill="#16324a" stroke="#4f8cc9"/>
+<text x="387" y="162" text-anchor="middle" fill="#cfe3f5" font-size="14" font-weight="700">Normalized Pipeline</text>
+<text x="387" y="184" text-anchor="middle" fill="#9fc0dd" font-size="11">triggers · permissions · jobs</text>
+<text x="387" y="201" text-anchor="middle" fill="#9fc0dd" font-size="11">steps (run / uses / env) · file:line</text>
+<text x="387" y="223" text-anchor="middle" fill="#e8b448" font-size="11" font-weight="600">reachable_from_untrusted</text>
+<text x="387" y="239" text-anchor="middle" fill="#9fc0dd" font-size="10">computed at parse time</text>
+<text x="387" y="264" text-anchor="middle" fill="#9fc0dd" font-size="10">then linked: reusable workflows,</text>
+<text x="387" y="277" text-anchor="middle" fill="#9fc0dd" font-size="10">composite actions, artifacts</text>
+<rect x="555" y="86" width="190" height="216" rx="8" fill="#1b2027" stroke="#2b323c"/>
+<text x="650" y="110" text-anchor="middle" fill="#e6e9ed" font-size="13" font-weight="700">Rules · written once</text>
+<text x="568" y="132" text-anchor="start" fill="#c8d1dc" font-size="11">R1 dangerous triggers</text>
+<text x="568" y="150" text-anchor="start" fill="#c8d1dc" font-size="11">R2 expression injection</text>
+<text x="568" y="168" text-anchor="start" fill="#c8d1dc" font-size="11">R3 pinning, known-bad versions</text>
+<text x="568" y="186" text-anchor="start" fill="#c8d1dc" font-size="11">R4 token permissions</text>
+<text x="568" y="204" text-anchor="start" fill="#c8d1dc" font-size="11">R5 secret exposure</text>
+<text x="568" y="222" text-anchor="start" fill="#c8d1dc" font-size="11">R6 step integrity</text>
+<text x="568" y="240" text-anchor="start" fill="#c8d1dc" font-size="11">R7 unsound conditions</text>
+<text x="568" y="258" text-anchor="start" fill="#c8d1dc" font-size="11">R8 AI agents</text>
+<text x="650" y="278" text-anchor="middle" fill="#9aa4b2" font-size="10">+ taint: untrusted source → sink</text>
+<text x="650" y="292" text-anchor="middle" fill="#9aa4b2" font-size="10">+ suppressions, with a reason</text>
+<rect x="555" y="326" width="190" height="70" rx="8" fill="#3a2430" stroke="#e5484d"/>
+<text x="650" y="350" text-anchor="middle" fill="#f3c6c8" font-size="13" font-weight="700">Risk model</text>
+<text x="650" y="368" text-anchor="middle" fill="#e0aeb2" font-size="10.5">untrusted context ⇒ +1 severity</text>
+<text x="650" y="384" text-anchor="middle" fill="#e0aeb2" font-size="10.5">P0–P3 · score 0–100 · coverage</text>
+<rect x="555" y="416" width="190" height="54" rx="8" fill="#3a2430" stroke="#e5484d"/>
+<text x="650" y="438" text-anchor="middle" fill="#f3c6c8" font-size="13" font-weight="700">Attack paths</text>
+<text x="650" y="456" text-anchor="middle" fill="#e0aeb2" font-size="10.5">who gets in → what they reach</text>
+<rect x="800" y="96" width="95" height="36" rx="8" fill="#1e3527" stroke="#46a758"/>
+<text x="847" y="119" text-anchor="middle" fill="#e6e9ed" font-size="12" font-weight="600">JSON</text>
+<rect x="800" y="142" width="95" height="36" rx="8" fill="#1e3527" stroke="#46a758"/>
+<text x="847" y="165" text-anchor="middle" fill="#e6e9ed" font-size="12" font-weight="600">HTML</text>
+<rect x="800" y="188" width="95" height="36" rx="8" fill="#1e3527" stroke="#46a758"/>
+<text x="847" y="211" text-anchor="middle" fill="#e6e9ed" font-size="12" font-weight="600">SARIF 2.1.0</text>
+<rect x="800" y="234" width="95" height="36" rx="8" fill="#1e3527" stroke="#46a758"/>
+<text x="847" y="257" text-anchor="middle" fill="#e6e9ed" font-size="12" font-weight="600">Markdown</text>
+<rect x="800" y="280" width="95" height="36" rx="8" fill="#1e3527" stroke="#46a758"/>
+<text x="847" y="303" text-anchor="middle" fill="#e6e9ed" font-size="12" font-weight="600">PR notes</text>
+<rect x="800" y="340" width="95" height="130" rx="8" fill="#3a2f19" stroke="#e8883a"/>
+<text x="847" y="364" text-anchor="middle" fill="#e6e9ed" font-size="12" font-weight="600">CI merge gate</text>
+<text x="847" y="388" text-anchor="middle" fill="#d9b98a" font-size="10">--fail-on</text>
+<text x="847" y="422" text-anchor="middle" fill="#d9b98a" font-size="8.6">--fail-on-attack-path</text>
+<text x="847" y="452" text-anchor="middle" fill="#d9b98a" font-size="9.5">--require-complete</text>
+<g stroke="#8ba3bd" stroke-width="1.6" fill="none" marker-end="url(#arr)"><path d="M 490 208 L 553 208"/><path d="M 650 302 L 650 324"/><path d="M 650 396 L 650 414"/><path d="M 745 361 C 775 361, 772 205, 798 205"/><path d="M 745 443 C 775 443, 772 405, 798 405"/></g>
+<text x="30" y="476" text-anchor="start" fill="#8b98a9" font-size="10.5">static · offline · never executes pipeline code · deterministic output</text>
+</svg>
